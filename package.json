@@ -23,7 +23,6 @@
         "@fortawesome/angular-fontawesome": "^0.15.0",
         "@fortawesome/fontawesome-svg-core": "^6.7.2",
         "@fortawesome/free-solid-svg-icons": "^6.7.2",
-        "@ncompasstv/component-pantry": "^0.0.211",
         "@types/fabric": "^5.3.10",
         "fabric": "^5.3.10",
         "husky": "^9.0.11",
