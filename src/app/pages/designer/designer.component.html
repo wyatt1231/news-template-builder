@@ -1,0 +1,755 @@
+<!-- designer.component.html -->
+<div class="designer-app-container">
+    <!-- Main Content Area (No top bar) -->
+    <div class="main-content">
+        <!-- Left Icon Bar -->
+        <div class="left-icon-bar">
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'medias'"
+                (click)="togglePanel('medias', $event)"
+                title="Media"
+            >
+                <fa-icon [icon]="'image'"></fa-icon>
+            </button>
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'shapes'"
+                (click)="togglePanel('shapes', $event)"
+                title="Shapes"
+            >
+                <fa-icon [icon]="'shapes'"></fa-icon>
+            </button>
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'texts'"
+                (click)="togglePanel('texts', $event)"
+                title="Text"
+            >
+                <fa-icon [icon]="'font'"></fa-icon>
+            </button>
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'datasets'"
+                (click)="togglePanel('datasets', $event)"
+                title="Dataset"
+            >
+                <fa-icon [icon]="'database'"></fa-icon>
+            </button>
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'placeholders'"
+                (click)="togglePanel('placeholders', $event)"
+                title="Templates"
+            >
+                <fa-icon [icon]="'puzzle-piece'"></fa-icon>
+            </button>
+
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'fonts'"
+                (click)="togglePanel('fonts', $event)"
+                title="Fonts"
+            >
+                <fa-icon [icon]="'cloud-arrow-up'"></fa-icon>
+            </button>
+
+            <button
+                class="icon-btn"
+                [class.active]="activePanel === 'layers'"
+                (click)="togglePanel('layers', $event); updateLayersList()"
+                title="Layers"
+            >
+                <fa-icon [icon]="'layer-group'"></fa-icon>
+            </button>
+        </div>
+
+        <!-- Floating Panel (appears next to icons when clicked) -->
+        <div
+            class="floating-panel"
+            *ngIf="activePanel && showFloatingPanel"
+            [style.left.px]="floatingPanelPosition.x"
+            [style.top.px]="floatingPanelPosition.y"
+        >
+            <!-- Media Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'medias'">
+                <h3>Media</h3>
+                <div class="search-box">
+                    <fa-icon [icon]="'search'"></fa-icon>
+                    <input type="text" placeholder="Search media..." />
+                </div>
+
+                <div class="media-tabs">
+                    <button [class.active]="activeMediaTab === 'images'" (click)="activeMediaTab = 'images'">
+                        Images
+                    </button>
+                    <button [class.active]="activeMediaTab === 'videos'" (click)="activeMediaTab = 'videos'">
+                        Videos
+                    </button>
+                </div>
+
+                <div class="media-grid" *ngIf="activeMediaTab === 'images'">
+                    <div
+                        class="media-item"
+                        *ngFor="let image of images"
+                        (click)="addMedia({ type: 'media', url: image })"
+                    >
+                        <img [src]="image" alt="" />
+                    </div>
+                </div>
+
+                <div class="media-grid" *ngIf="activeMediaTab === 'videos'">
+                    <div
+                        class="media-item"
+                        *ngFor="let video of videos"
+                        (click)="addMedia({ type: 'video', url: video })"
+                    >
+                        <video [src]="video" muted autoplay loop></video>
+                    </div>
+                </div>
+
+                <input
+                    #fileInput
+                    type="file"
+                    [accept]="activeMediaTab === 'images' ? 'image/*' : 'video/*'"
+                    multiple
+                    (change)="handleFileUpload($event)"
+                    style="display: none"
+                />
+                <button class="upload-btn" (click)="fileInput.click()">
+                    <fa-icon [icon]="'upload'"></fa-icon> Upload
+                </button>
+            </div>
+
+            <!-- Shapes Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'shapes'">
+                <h3>Shapes</h3>
+                <div class="shapes-grid">
+                    <div class="shape-item" (click)="addShape('square')">
+                        <div class="shape-preview square"></div>
+                    </div>
+                    <div class="shape-item" (click)="addShape('rectangle')">
+                        <div class="shape-preview rectangle"></div>
+                    </div>
+                    <div class="shape-item" (click)="addShape('circle')">
+                        <div class="shape-preview circle"></div>
+                    </div>
+                    <div class="shape-item" (click)="addShape('line')">
+                        <div class="shape-preview line"></div>
+                    </div>
+                    <div class="shape-item" (click)="addShape('dotted-line')">
+                        <div class="shape-preview dotted-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'texts'">
+                <h3>Text</h3>
+                <div class="text-options">
+                    <div
+                        class="text-option-item"
+                        (click)="addText({ content: 'Add a heading', fontSize: 32, isHeading: true })"
+                    >
+                        <h3>Add a heading</h3>
+                    </div>
+                    <div
+                        class="text-option-item"
+                        (click)="addText({ content: 'Add a subheading', fontSize: 24, isHeading: true })"
+                    >
+                        <h4>Add a subheading</h4>
+                    </div>
+                    <div
+                        class="text-option-item"
+                        (click)="addText({ content: 'Add a paragraph', fontSize: 16, isHeading: false })"
+                    >
+                        <p>Add a paragraph</p>
+                    </div>
+                    <div
+                        class="text-option-item"
+                        (click)="addText({ content: 'Add a very small text', fontSize: 12, isHeading: false })"
+                    >
+                        <small>Add a very small text</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dataset Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'datasets'">
+                <h3>Dataset</h3>
+                <div class="search-box">
+                    <fa-icon [icon]="'search'"></fa-icon>
+                    <input
+                        type="text"
+                        [(ngModel)]="datasetSearchQuery"
+                        (input)="filterDatasets()"
+                        placeholder="Search datasets..."
+                    />
+                </div>
+                <div class="dataset-list">
+                    <div class="dataset-group" *ngFor="let group of filteredDataSetGroups">
+                        <div class="dataset-group-header" (click)="toggleDatasetGroup(group)">
+                            <fa-icon
+                                class="dataset-group-header-icon"
+                                [icon]="group.expanded ? 'chevron-down' : 'chevron-right'"
+                            ></fa-icon>
+                            <span>{{ group.name }}</span>
+                        </div>
+                        <div class="dataset-items" *ngIf="group.expanded">
+                            <div
+                                class="dataset-item"
+                                *ngFor="let dataset of group.datasets"
+                                (click)="addDatasetText(dataset)"
+                            >
+                                <span class="dataset-value">{{ dataset.value }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Font Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'fonts'">
+                <h3>Custom Fonts</h3>
+
+                <!-- Font Upload Section -->
+                <div class="font-upload-section">
+                    <input
+                        #fontInput
+                        type="file"
+                        accept=".ttf,.otf,.woff,.woff2"
+                        (change)="handleFontUpload($event)"
+                        style="display: none"
+                    />
+                    <button class="upload-btn" (click)="fontInput.click()">
+                        <fa-icon [icon]="'upload'"></fa-icon> Upload Font
+                    </button>
+                </div>
+
+                <!-- System Fonts -->
+                <div class="system-fonts-list">
+                    <div class="font-item" *ngFor="let font of fontFamilies" (click)="changeFontFamily(font)">
+                        <span [style.font-family]="font">{{ font }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholders Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'placeholders'">
+                <h3>Placeholders</h3>
+                <div class="placeholder-grid">
+                    <div class="placeholder-item image-placeholder" (click)="addPlaceholder('image')">
+                        <fa-icon [icon]="'image'" class="placeholder-icon"></fa-icon>
+                    </div>
+                    <div class="placeholder-item text-placeholder" (click)="addPlaceholder('headline')">
+                        <h4>Placeholder Heading</h4>
+                    </div>
+                    <div class="placeholder-item text-placeholder" (click)="addPlaceholder('subtitle')">
+                        <p>Placeholder subtitle</p>
+                    </div>
+                    <div class="placeholder-item text-placeholder" (click)="addPlaceholder('overline')">
+                        <small>Placeholder Overline</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layers Panel -->
+            <div class="panel-content" *ngIf="activePanel === 'layers'">
+                <h3>Layers</h3>
+                <div class="layers-list">
+                    <ng-container *ngFor="let layer of layers">
+                        <div
+                            class="layer-item"
+                            [class.active]="canvas && canvas.getActiveObject() === layer"
+                            (click)="selectLayer(layer)"
+                            (mouseenter)="hoveredLayer = layer"
+                            (mouseleave)="hoveredLayer = null"
+                            *ngIf="getLayerName(layer) != 'RECT-CLIP'"
+                        >
+                            <fa-icon [icon]="'layer-group'"></fa-icon>
+
+                            <span class="layer-name">{{ getLayerName(layer) }}</span>
+                            <fa-icon
+                                class="layer-icon lock"
+                                [icon]="isLockedObject(layer) ? 'lock' : 'lock-open'"
+                                [style.opacity]="hoveredLayer === layer || isLockedObject(layer) ? 1 : 0"
+                                (click)="toggleLayerLock(canvas.getActiveObject()!)"
+                            ></fa-icon>
+                            <fa-icon
+                                class="layer-icon visibility"
+                                [icon]="layer.visible ? 'eye' : 'eye-slash'"
+                                [style.opacity]="hoveredLayer === layer || !layer.visible ? 1 : 0"
+                                (click)="toggleLayerVisibility(layer); $event.stopPropagation()"
+                            ></fa-icon>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas Area -->
+        <div class="canvas-container" #canvasWrapper>
+            <canvas #canvasElement></canvas>
+
+            <!-- Zoom Controls -->
+            <div class="zoom-controls">
+                <button (click)="zoomOut()">−</button>
+                <span>{{ (currentZoom * 100).toFixed(0) }}%</span>
+                <button (click)="zoomIn()">+</button>
+            </div>
+
+            <!-- Undo/Redo Controls (Bottom Right) -->
+            <div class="undo-redo-controls">
+                <button (click)="undo()" title="Undo" [disabled]="!canUndo()">
+                    <fa-icon [icon]="'undo'"></fa-icon>
+                </button>
+                <button (click)="redo()" title="Redo" [disabled]="!canRedo()">
+                    <fa-icon [icon]="'redo'"></fa-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Properties Panel  -->
+        <div class="right-properties">
+            <div class="properties-header">
+                <h3></h3>
+                <div class="header-actions">
+                    <button class="action-btn" (click)="clean()" title="Reset">
+                        <fa-icon [icon]="'broom'"></fa-icon>
+                    </button>
+                    <button class="action-btn" (click)="restart()" title="Reset">
+                        <fa-icon [icon]="'refresh'"></fa-icon>
+                    </button>
+                    <button
+                        class="action-btn"
+                        (click)="designerService.saveDesignerToLocalStorage(workspace, canvas)"
+                        title="Save"
+                    >
+                        <fa-icon [icon]="'save'"></fa-icon>
+                    </button>
+                    <button
+                        class="export-btn"
+                        (click)="designerService.previewHtml(workspace, canvas, getRandomArticle())"
+                    >
+                        Preview <fa-icon [icon]="'play'"></fa-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <!-- Arrange Section -->
+                <div
+                    class="property-section"
+                    *ngIf="canvas?.getActiveObject() && canvas?.getActiveObject()?.name !== 'clip'"
+                >
+                    <div class="property-label">
+                        <h4>Arrange</h4>
+                        <div class="action-buttons-row">
+                            <button
+                                class="action-btn-small"
+                                (click)="setVisibility(!isObjectVisible)"
+                                title="Show/Hide"
+                                *ngIf="canvas?.getActiveObject() && selectedSharedProps.includes('visibility')"
+                            >
+                                <fa-icon [icon]="isObjectVisible ? 'eye' : 'eye-slash'"></fa-icon>
+                            </button>
+                            <button
+                                class="action-btn-small"
+                                (click)="toggleLayerLock(canvas.getActiveObject()!)"
+                                title="Lock/Unlock"
+                                *ngIf="canvas?.getActiveObject()"
+                            >
+                                <!-- (click)="canvas.getActiveObject()" -->
+
+                                <fa-icon
+                                    [icon]="isLockedObject(canvas.getActiveObject()!) ? 'lock' : 'lock-open'"
+                                ></fa-icon>
+                            </button>
+                            <button
+                                class="action-btn-small"
+                                (click)="deleteSelected()"
+                                title="Delete"
+                                *ngIf="canvas?.getActiveObject()"
+                            >
+                                <fa-icon [icon]="'trash'"></fa-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="arrange-buttons">
+                        <button (click)="moveObjectForward()" title="Forward">Forward</button>
+                        <button (click)="moveObjectBackward()" title="Backward">Backward</button>
+                    </div>
+                    <div class="arrange-buttons">
+                        <button (click)="groupSelected()" title="Group">Group</button>
+                        <button (click)="ungroupSelected()" title="Ungroup">Ungroup</button>
+                    </div>
+                </div>
+
+                <!-- Position Section -->
+                <div
+                    class="property-section"
+                    *ngIf="
+                        canvas?.getActiveObject() &&
+                        canvas?.getActiveObject()?.name !== 'clip' &&
+                        selectedSharedProps.includes('position')
+                    "
+                >
+                    <div class="property-label">
+                        <h4>Position</h4>
+                    </div>
+                    <div class="position-inputs">
+                        <div class="input-group">
+                            <label>X</label>
+                            <input
+                                type="number"
+                                [value]="getObjectPosition('x')"
+                                (input)="handlePositionChange($event, 'x')"
+                            />
+                        </div>
+                        <div class="input-group">
+                            <label>Y</label>
+                            <input
+                                type="number"
+                                [value]="getObjectPosition('y')"
+                                (input)="handlePositionChange($event, 'y')"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size Section -->
+                <div
+                    class="property-section"
+                    *ngIf="
+                        canvas?.getActiveObject() &&
+                        canvas?.getActiveObject()?.name !== 'clip' &&
+                        selectedSharedProps.includes('size')
+                    "
+                >
+                    <div class="property-label">
+                        <h4>Size</h4>
+                    </div>
+                    <div class="size-inputs">
+                        <div class="input-group">
+                            <label>W</label>
+                            <input
+                                type="number"
+                                [value]="getObjectWidth()"
+                                (input)="handleSizeChange($event, 'width')"
+                            />
+                        </div>
+                        <div class="input-group">
+                            <label>H</label>
+                            <input
+                                type="number"
+                                [value]="getObjectHeight()"
+                                (input)="handleSizeChange($event, 'height')"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rotation Section -->
+                <div
+                    class="property-section"
+                    *ngIf="
+                        canvas?.getActiveObject() &&
+                        canvas?.getActiveObject()?.name !== 'clip' &&
+                        selectedSharedProps.includes('rotation')
+                    "
+                >
+                    <div class="property-label">
+                        <h4>Rotation</h4>
+                    </div>
+                    <div class="slider-with-label">
+                        <span>{{ rotationValue }}°</span>
+                        <input type="range" min="0" max="360" [(ngModel)]="rotationValue" (input)="updateRotation()" />
+                    </div>
+                </div>
+
+                <!-- Opacity Section -->
+                <div
+                    class="property-section"
+                    *ngIf="canvas?.getActiveObject() && canvas?.getActiveObject()?.name !== 'clip'"
+                >
+                    <div class="property-label">
+                        <h4>Opacity</h4>
+                    </div>
+                    <div class="slider-with-label">
+                        <span>{{ ((activeOpacity || 1) * 100).toFixed(0) }}%</span>
+                        <input
+                            type="range"
+                            min="0"
+                            max="1"
+                            step="0.01"
+                            [value]="activeOpacity || 1"
+                            (input)="handleOpacityChange($event)"
+                        />
+                    </div>
+                </div>
+
+                <!-- Fill Section -->
+                <div
+                    class="property-section"
+                    *ngIf="selectedSharedProps.includes('fill') || canvas?.getActiveObject()?.name === 'clip'"
+                >
+                    <div class="property-label">
+                        <h4>{{ canvas.getActiveObject()?.name === "clip" ? "Background" : "Fill" }}</h4>
+                    </div>
+                    <div class="color-picker-container">
+                        <input
+                            type="color"
+                            class="color-input-direct"
+                            [(ngModel)]="fillColor"
+                            (input)="updateFillColor()"
+                            [value]="getCurrentFillColor()"
+                        />
+                        <span>{{ getCurrentFillColor() }}</span>
+                    </div>
+                </div>
+
+                <!-- Border Section -->
+                <div
+                    class="property-section"
+                    *ngIf="
+                        (selectedSharedProps.includes('stroke') ||
+                            selectedSharedProps.includes('strokeWidth') ||
+                            selectedSharedProps.includes('borderRadius')) &&
+                        canvas?.getActiveObject()?.name !== 'clip'
+                    "
+                >
+                    <div class="property-label">
+                        <h4>Border</h4>
+                    </div>
+                    <div class="border-controls">
+                        <div class="color-picker-container">
+                            <div class="border-color-wrapper" [style.border-color]="shapeProperties.stroke">
+                                <input
+                                    type="color"
+                                    class="color-input-direct border-color"
+                                    [(ngModel)]="shapeProperties.stroke"
+                                    (input)="updateSelectedObject()"
+                                    [value]="shapeProperties.stroke"
+                                    [style.--border-color]="shapeProperties.stroke"
+                                    title="Border Color"
+                                />
+                            </div>
+                            <input
+                                type="number"
+                                [(ngModel)]="shapeProperties.strokeWidth"
+                                (input)="updateSelectedObject()"
+                                placeholder="Width"
+                                min="0"
+                                step="1"
+                            />
+                        </div>
+
+                        <!-- Border Radius -->
+                        <div class="slider-with-label" *ngIf="selectedSharedProps.includes('borderRadius')">
+                            <label>Radius</label>
+                            <span>{{ shapeProperties.borderRadius }}%</span>
+                            <input
+                                type="range"
+                                min="0"
+                                max="50"
+                                [(ngModel)]="shapeProperties.borderRadius"
+                                (input)="updateSelectedObject()"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-section">
+                    <div class="property-label">
+                        <h4>News Reference</h4>
+                    </div>
+
+                    <!-- Article UUID Input -->
+                    <div class="typography-item">
+                        <label>Article UUID</label>
+
+                        <input
+                            type="text"
+                            class="uuid-input"
+                            [(ngModel)]="articleUuid"
+                            (input)="onArticleUuidChange($event)"
+                            placeholder="Enter article UUID..."
+                        />
+                    </div>
+
+                    <!-- News Reference Section (Only for text elements) -->
+
+                    <div class="typography-item" [style.margin-bottom]="0" *ngIf="isSelectedTextPlaceholder()">
+                        <label>News Mapping</label>
+
+                        <select [value]="getSelectedObjectNewsReference()" (change)="updateNewsReference($event)">
+                            <option value="title">Title</option>
+                            <option value="summary">Summary</option>
+                            <option value="published_at">Published At</option>
+                            <option value="author">Author</option>
+                            <option value="created_at">Created At</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div
+                    class="property-section"
+                    *ngIf="
+                        selectedSharedProps.includes('typography') ||
+                        selectedSharedProps.includes('fontSize') ||
+                        selectedSharedProps.includes('fontFamily')
+                    "
+                >
+                    <div class="property-label">
+                        <h4>Typography</h4>
+                    </div>
+
+                    <!-- Text Content Field -->
+                    <div class="typography-item" *ngIf="hasTextElementsSelected()">
+                        <label>Text Content</label>
+                        <textarea
+                            [(ngModel)]="currentTextContent"
+                            (input)="updateTextContent()"
+                            placeholder="Enter text..."
+                            rows="3"
+                            class="text-content-input"
+                        ></textarea>
+                    </div>
+
+                    <!-- Font Family -->
+                    <div class="typography-item">
+                        <label>Font Family</label>
+                        <select
+                            [(ngModel)]="textProperties.fontFamily"
+                            (change)="changeFontFamily(textProperties.fontFamily)"
+                        >
+                            <option *ngFor="let font of fontFamilies" [value]="font">{{ font }}</option>
+                        </select>
+                    </div>
+
+                    <!-- Font Weight -->
+                    <div class="typography-item">
+                        <label>Font Weight</label>
+                        <select
+                            [(ngModel)]="textProperties.fontWeight"
+                            (change)="updateTextProperty('fontWeight', textProperties.fontWeight)"
+                        >
+                            <option value="normal">Regular</option>
+                            <option value="bold">Bold</option>
+                        </select>
+                    </div>
+
+                    <!-- Font Size -->
+                    <div class="typography-item">
+                        <label>Font Size</label>
+                        <div class="input-with-controls">
+                            <button (click)="decrementFontSize()">−</button>
+                            <input
+                                type="number"
+                                [(ngModel)]="textProperties.fontSize"
+                                (input)="updateSelectedObject({ isUpdateFontSize: true })"
+                                min="8"
+                                max="72"
+                            />
+                            <button (click)="incrementFontSize()">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Alignment -->
+                    <div class="typography-item">
+                        <label>Alignment</label>
+                        <div class="alignment-buttons">
+                            <button
+                                [class.active]="activeTextboxAlignment === 'left'"
+                                (click)="setTextAlignment('left')"
+                                title="Align Left"
+                            >
+                                <fa-icon [icon]="'align-left'"></fa-icon>
+                            </button>
+                            <button
+                                [class.active]="activeTextboxAlignment === 'center'"
+                                (click)="setTextAlignment('center')"
+                                title="Align Center"
+                            >
+                                <fa-icon [icon]="'align-center'"></fa-icon>
+                            </button>
+                            <button
+                                [class.active]="activeTextboxAlignment === 'right'"
+                                (click)="setTextAlignment('right')"
+                                title="Align Right"
+                            >
+                                <fa-icon [icon]="'align-right'"></fa-icon>
+                            </button>
+                            <button
+                                [class.active]="activeTextboxAlignment === 'justify'"
+                                (click)="setTextAlignment('justify')"
+                                title="Justify"
+                            >
+                                <fa-icon [icon]="'align-justify'"></fa-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Spacing -->
+                    <div class="typography-item">
+                        <label>Spacing</label>
+                        <div class="spacing-inputs">
+                            <div class="spacing-item">
+                                <span>Line</span>
+                                <input
+                                    type="number"
+                                    [(ngModel)]="textProperties.lineHeight"
+                                    (input)="updateSelectedObject()"
+                                    min="0.5"
+                                    max="3"
+                                    step="0.1"
+                                />
+                            </div>
+                            <div class="spacing-item">
+                                <span>Letter</span>
+                                <input
+                                    type="number"
+                                    [(ngModel)]="textProperties.letterSpacing"
+                                    (input)="updateSelectedObject()"
+                                    min="-5"
+                                    max="20"
+                                    step="0.5"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Color -->
+                    <div class="typography-item">
+                        <label>Fill</label>
+                        <div class="color-picker-container">
+                            <input
+                                type="color"
+                                class="color-input-direct"
+                                [(ngModel)]="textProperties.color"
+                                (input)="updateSelectedObject()"
+                            />
+                            <span>{{ textProperties.color }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Fill Section (for images) -->
+                <div class="property-section" *ngIf="selectedSharedProps.includes('imageFill')">
+                    <div class="property-label">
+                        <h4>Image Fill</h4>
+                    </div>
+                    <div class="typography-item">
+                        <label>Fill Mode</label>
+                        <select [value]="getCurrentImageFit()" (change)="handleImageFitChange($event)">
+                            <option value="cover">Cover</option>
+                            <option value="contain">Contain</option>
+                            <option value="fill">Fill</option>
+                            <option value="original">Original</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

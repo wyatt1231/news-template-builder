@@ -1,0 +1,1247 @@
+:host {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+// Variables
+$sidebar-width: 56px;
+$properties-width: 280px;
+$panel-width: 280px;
+$header-height: 0;
+$accent-blue: #4a90e2;
+$accent-yellow: #75c000;
+$text-primary: #ffffff;
+$text-secondary: #999;
+$bg-dark: #1f2331;
+$bg-panel: #141822;
+$border-color: #4a4d60;
+$font-small: 0.7em;
+
+.designer-app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: $bg-dark;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+// Left Icon Bar
+.left-icon-bar {
+    width: $sidebar-width;
+    background-color: $bg-panel;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0;
+    gap: 8px;
+    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.1);
+
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: transparent;
+        color: $text-secondary;
+        cursor: pointer;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        position: relative;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: $text-primary;
+        }
+
+        &.active {
+            background-color: $accent-blue;
+            color: $text-primary;
+        }
+    }
+}
+
+// Floating Panel
+.floating-panel {
+    position: absolute;
+    background-color: $bg-panel;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    width: $panel-width;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid $text-primary;
+
+    .panel-content {
+        padding: 16px;
+
+        h3 {
+            margin: 0 0 16px 0;
+            color: $text-primary;
+            font-size: 14px;
+        }
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+        padding: 8px 12px;
+        margin-bottom: 16px;
+
+        fa-icon {
+            color: $text-secondary;
+            margin-right: 8px;
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: $text-primary;
+            outline: none;
+
+            &::placeholder {
+                color: $text-secondary;
+            }
+        }
+    }
+
+    .media-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+
+        button {
+            flex: 1;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid $border-color;
+            color: $text-secondary;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+
+            &:hover {
+                color: $text-primary;
+                border-color: $accent-blue;
+            }
+
+            &.active {
+                background-color: $accent-blue;
+                color: $text-primary;
+                border-color: $accent-blue;
+            }
+        }
+    }
+
+    .media-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+
+        .media-item {
+            aspect-ratio: 1;
+            cursor: pointer;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.2s;
+
+            &:hover {
+                transform: scale(1.05);
+            }
+
+            img,
+            video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .upload-btn {
+        width: 100%;
+        padding: 10px;
+        background-color: $accent-blue;
+        color: $text-primary;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: darken($accent-blue, 10%);
+        }
+    }
+
+    // Shapes Grid
+    .shapes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+
+        .shape-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: $accent-blue;
+
+                .shape-preview {
+                    &.square,
+                    &.rectangle,
+                    &.circle {
+                        background-color: white;
+                        border-color: white;
+                    }
+
+                    &.line,
+                    &.dotted-line {
+                        background-color: white;
+                    }
+                }
+            }
+
+            .shape-preview {
+                &.square {
+                    width: 30px;
+                    height: 30px;
+                    background-color: $text-secondary;
+                }
+
+                &.rectangle {
+                    width: 40px;
+                    height: 25px;
+                    background-color: $text-secondary;
+                }
+
+                &.circle {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                    background-color: $text-secondary;
+                }
+
+                &.line {
+                    width: 40px;
+                    height: 2px;
+                    background-color: $text-secondary;
+                }
+
+                &.dotted-line {
+                    width: 40px;
+                    height: 2px;
+                    background-image: linear-gradient(to right, $text-secondary 50%, transparent 50%);
+                    background-size: 8px 2px;
+                }
+            }
+        }
+    }
+
+    // Text Options
+    .text-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .text-option-item {
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid $border-color;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: $text-primary;
+
+            &:hover {
+                background-color: rgba($accent-blue, 0.2);
+                border-color: $accent-blue;
+            }
+
+            h3,
+            h4,
+            p,
+            small {
+                margin: 0;
+                color: $text-primary;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+            h4 {
+                font-size: 16px;
+            }
+            p {
+                font-size: 14px;
+            }
+            small {
+                font-size: 10px;
+            }
+        }
+    }
+
+    // Dataset List
+    .dataset-list {
+        max-height: 400px;
+        overflow-y: auto;
+        font-size: $font-small;
+
+        .dataset-group {
+            margin-bottom: 8px;
+
+            .dataset-group-header {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px;
+                cursor: pointer;
+                user-select: none;
+                color: $text-primary;
+                transition: background-color 0.2s;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.05);
+                }
+
+                fa-icon {
+                    color: $text-secondary;
+                }
+            }
+
+            .dataset-items {
+                margin-left: 24px;
+
+                .dataset-item {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 8px 12px;
+                    cursor: pointer;
+                    transition: background-color 0.2s;
+                    color: $text-primary;
+
+                    &:hover {
+                        background-color: rgba($accent-blue, 0.2);
+                    }
+
+                    .dataset-name {
+                        font-weight: 500;
+                    }
+
+                    .dataset-value {
+                        color: $text-secondary;
+                        font-size: 0.9em;
+                    }
+                }
+            }
+        }
+    }
+
+    // Placeholder Grid
+    .placeholder-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+
+        .placeholder-item {
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:hover {
+                transform: scale(1.02);
+            }
+
+            &.image-placeholder {
+                height: 120px;
+                border: 2px dashed $border-color;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: rgba(255, 255, 255, 0.02);
+
+                &:hover {
+                    border-color: $accent-blue;
+                    background-color: rgba($accent-blue, 0.1);
+                }
+
+                .placeholder-icon {
+                    font-size: 48px;
+                    color: $text-secondary;
+                }
+            }
+
+            &.text-placeholder {
+                padding: 12px 16px;
+                border-radius: 4px;
+                background-color: $accent-blue;
+                text-align: center;
+
+                &:hover {
+                    background-color: darken($accent-blue, 10%);
+                }
+
+                h4,
+                p,
+                small {
+                    margin: 0;
+                    color: $text-primary;
+                }
+            }
+        }
+    }
+
+    .system-fonts-list {
+        margin-top: 1em;
+        display: grid;
+        gap: 0.5em;
+        max-height: 300px;
+        overflow: auto;
+        .font-item {
+            color: $text-primary;
+        }
+    }
+
+    // Layers List
+    .layers-list {
+        display: grid;
+        gap: 0.5em;
+        .layer-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            position: relative;
+            color: $text-primary;
+            column-gap: 0.5em;
+            font-size: $font-small;
+
+            //
+            border: none;
+            background: transparent;
+            color: $text-secondary;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+                color: $text-primary;
+            }
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.05);
+            }
+
+            &.active {
+                background-color: rgba($accent-blue, 0.2);
+                border-left: 3px solid $accent-blue;
+                padding-left: 5px;
+            }
+
+            .layer-icon {
+                width: 20px;
+                cursor: pointer;
+                transition: opacity 0.2s;
+                color: $text-secondary;
+
+                &.visibility {
+                    margin-right: 8px;
+                }
+
+                &.lock {
+                    margin-left: auto;
+                }
+            }
+
+            .layer-name {
+                flex: 1;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+    }
+}
+
+// Canvas Container
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background-color: $bg-dark;
+
+    canvas {
+        display: block;
+    }
+
+    .zoom-controls {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: $bg-panel;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid $border-color;
+
+        button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: $text-primary;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        span {
+            color: $text-primary;
+            min-width: 50px;
+            text-align: center;
+        }
+    }
+
+    .undo-redo-controls {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        gap: 8px;
+
+        button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid $border-color;
+            background: $bg-panel;
+            color: $text-primary;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+
+            &:hover:not(:disabled) {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            &:disabled {
+                opacity: 0.3;
+                cursor: not-allowed;
+                color: $text-secondary;
+            }
+        }
+    }
+}
+
+// Right Properties Panel
+.right-properties {
+    width: $properties-width;
+    background-color: $bg-panel;
+    color: $text-primary;
+    box-shadow: -2px 0 8px -2px rgba(0, 0, 0, 0.1);
+    max-height: 100vh;
+    min-height: 100vh;
+
+    .properties-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+
+        h3 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+
+            .action-btn {
+                padding: 6px 10px;
+                background: transparent;
+                border: 1px solid $border-color;
+                color: $text-secondary;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: all 0.2s;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                    color: $text-primary;
+                }
+            }
+
+            .export-btn {
+                padding: 6px 12px;
+                background-color: $accent-blue;
+                color: $text-primary;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: background-color 0.2s;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                &:hover {
+                    background-color: darken($accent-blue, 10%);
+                }
+            }
+        }
+    }
+
+    .section-container {
+        max-height: calc(100vh - 62px);
+        min-height: calc(100vh - 62px);
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        .property-section {
+            padding: 16px;
+            border-bottom: 1px solid rgba(74, 77, 96, 0.3);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            // Consistent spacing for all form elements
+            .position-inputs,
+            .size-inputs,
+            .color-picker-container,
+            .border-controls,
+            .alignment-buttons,
+            .spacing-inputs,
+            .arrange-buttons,
+            .toggle-buttons,
+            .slider-with-label {
+                margin-top: 12px;
+            }
+
+            // Consistent gap between grouped elements
+            .position-inputs,
+            .size-inputs {
+                display: flex;
+                gap: 12px;
+
+                .input-group {
+                    flex: 1;
+
+                    label {
+                        font-size: 11px;
+                        color: $text-secondary;
+                        text-transform: uppercase;
+                        margin-bottom: 4px;
+                        display: block;
+                    }
+                }
+            }
+
+            h4 {
+                margin: 0;
+
+                font-size: 14px;
+                text-transform: uppercase;
+                color: $text-secondary;
+            }
+
+            .property-label {
+                display: grid;
+                grid-auto-flow: column;
+                grid-gap: 1em;
+                grid-auto-flow: 1fr auto;
+                align-content: center !important;
+                align-items: center !important;
+                margin-bottom: 1em;
+                .action-buttons-row {
+                    display: flex;
+                    gap: 8px;
+                    justify-content: center;
+
+                    .action-btn-small {
+                        width: 32px;
+                        height: 32px;
+                        padding: 0;
+                        background: transparent;
+                        border: 1px solid $border-color;
+                        color: $text-secondary;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        &:hover {
+                            background-color: rgba(255, 255, 255, 0.1);
+                            color: $text-primary;
+                        }
+                    }
+                }
+            }
+
+            .arrange-buttons {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 8px;
+
+                button {
+                    flex: 1;
+                    padding: 8px;
+                    background: transparent;
+                    border: 1px solid $border-color;
+                    color: $text-secondary;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        background-color: rgba(255, 255, 255, 0.1);
+                        color: $text-primary;
+                    }
+                }
+            }
+
+            .position-inputs,
+            .size-inputs {
+                display: flex;
+                gap: 12px;
+
+                .input-group {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    label {
+                        color: $text-secondary;
+                        font-size: 12px;
+                        min-width: 20px;
+                    }
+
+                    input {
+                        flex: 1;
+                        padding: 6px;
+                        background: rgba(0, 0, 0, 0.2);
+                        border: 1px solid $border-color;
+                        color: $text-primary;
+                        border-radius: 4px;
+                        outline: none;
+                        width: 30px;
+
+                        &:focus {
+                            border-color: $accent-blue;
+                        }
+                    }
+                }
+            }
+
+            input[type="range"] {
+                width: 100%;
+                margin: 8px 0;
+                -webkit-appearance: none;
+                appearance: none;
+                height: 6px;
+                background: #ddd;
+                outline: none;
+                border-radius: 3px;
+
+                &::-webkit-slider-thumb {
+                    -webkit-appearance: none;
+                    appearance: none;
+                    width: 18px;
+                    height: 18px;
+                    background: $accent-blue;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    border: 2px solid #fff;
+                    box-shadow: 0 0 0 1px rgba(74, 144, 226, 0.3);
+                }
+
+                &::-moz-range-thumb {
+                    width: 18px;
+                    height: 18px;
+                    background: $accent-blue;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    border: 2px solid #fff;
+                    box-shadow: 0 0 0 1px rgba(74, 144, 226, 0.3);
+                }
+
+                &::-webkit-slider-track {
+                    height: 6px;
+                    background: #ddd;
+                    border-radius: 3px;
+                }
+
+                &::-moz-range-track {
+                    height: 6px;
+                    background: #ddd;
+                    border-radius: 3px;
+                    border: none;
+                }
+
+                &:focus {
+                    &::-webkit-slider-thumb {
+                        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+                    }
+
+                    &::-moz-range-thumb {
+                        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+                    }
+                }
+            }
+
+            .slider-with-label {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                span {
+                    min-width: 45px;
+                    font-size: 12px;
+                    color: $text-primary;
+                    font-weight: 500;
+                }
+
+                input[type="range"] {
+                    flex: 1;
+                    margin: 0;
+                }
+            }
+
+            .toggle-buttons {
+                display: flex;
+                gap: 0;
+
+                button {
+                    flex: 1;
+                    padding: 8px;
+                    background: transparent;
+                    border: 1px solid $border-color;
+                    color: $text-secondary;
+                    cursor: pointer;
+                    transition: all 0.2s;
+
+                    &:first-child {
+                        border-radius: 4px 0 0 4px;
+                    }
+
+                    &:last-child {
+                        border-radius: 0 4px 4px 0;
+                        border-left: none;
+                    }
+
+                    &.active {
+                        background-color: $accent-blue;
+                        color: $text-primary;
+                    }
+
+                    &:hover:not(.active) {
+                        background-color: rgba(255, 255, 255, 0.1);
+                        color: $text-primary;
+                    }
+                }
+            }
+
+            .color-picker-container {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                position: relative;
+
+                .color-display {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 4px;
+                    border: 2px solid $border-color;
+                    cursor: pointer;
+
+                    &.border {
+                        background: transparent;
+                        border-width: 3px;
+                    }
+                }
+
+                .color-picker-popup {
+                    position: absolute;
+                    top: 40px;
+                    left: 0;
+                    z-index: 1000;
+                    background: $bg-panel;
+                    padding: 8px;
+                    border-radius: 4px;
+                    border: 1px solid $border-color;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                }
+
+                span {
+                    color: $text-secondary;
+                    font-size: 12px;
+                }
+
+                input[type="number"] {
+                    width: 60px;
+                    padding: 6px;
+                    background: rgba(0, 0, 0, 0.2);
+                    border: 1px solid $border-color;
+                    color: $text-primary;
+                    border-radius: 4px;
+                    outline: none;
+
+                    // Webkit/Chrome spinner buttons
+                    &::-webkit-outer-spin-button,
+                    &::-webkit-inner-spin-button {
+                        -webkit-appearance: none;
+                        margin: 0;
+                        width: 16px;
+                        height: 100%;
+                        background: transparent;
+                        border: none;
+                        cursor: pointer;
+                        position: relative;
+                    }
+
+                    // Re-enable and style the spinner
+                    &::-webkit-inner-spin-button {
+                        -webkit-appearance: inner-spin-button;
+                        background: transparent;
+                        opacity: 1;
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.1);
+                        }
+
+                        &:active {
+                            background: $accent-blue;
+                        }
+                    }
+
+                    // Firefox spinner
+                    -moz-appearance: textfield;
+
+                    &:focus {
+                        border-color: $accent-blue;
+                        box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+                    }
+                }
+
+                .color-input-direct {
+                    width: 32px;
+                    height: 32px;
+                    border: 2px solid $border-color;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    padding: 0;
+
+                    &.border-color {
+                        // Show color as border instead of background
+                        background-color: transparent !important;
+                        border: 3px solid;
+                        border-color: var(--border-color);
+                        position: relative;
+
+                        &::-webkit-color-swatch {
+                            opacity: 0;
+                            pointer-events: none;
+                        }
+
+                        &::before {
+                            content: "";
+                            position: absolute;
+                            inset: 2px;
+                            border: 2px solid;
+                            border-color: inherit;
+                            border-radius: 2px;
+                            pointer-events: none;
+                        }
+                    }
+
+                    &::-webkit-color-swatch-wrapper {
+                        padding: 0;
+                    }
+
+                    &::-webkit-color-swatch {
+                        border: none;
+                        border-radius: 2px;
+                    }
+                }
+            }
+
+            .image-fill-controls {
+                display: flex;
+                gap: 4px;
+                flex-wrap: wrap;
+
+                button {
+                    padding: 6px 12px;
+                    background: transparent;
+                    border: 1px solid $border-color;
+                    color: $text-secondary;
+                    cursor: pointer;
+                    transition: all 0.2s;
+                    border-radius: 4px;
+                    font-size: 11px;
+
+                    &:hover {
+                        background-color: rgba(74, 144, 226, 0.1);
+                        border-color: $accent-blue;
+                        color: $accent-blue;
+                    }
+
+                    &:active {
+                        background-color: $accent-blue;
+                        color: white;
+                    }
+                }
+            }
+
+            // Typography section styles
+            .typography-item {
+                margin-bottom: 16px;
+
+                label {
+                    display: block;
+                    font-size: 12px;
+                    color: $text-secondary;
+                    margin-bottom: 6px;
+                    text-transform: uppercase;
+                }
+
+                .text-content-input {
+                    width: 100%;
+                    padding: 8px;
+                    background: rgba(0, 0, 0, 0.2);
+                    border: 1px solid $border-color;
+                    color: $text-primary;
+                    border-radius: 4px;
+                    outline: none;
+                    font-family: inherit;
+                    font-size: 12px;
+                    resize: vertical;
+                    min-height: 60px;
+
+                    &:focus {
+                        border-color: $accent-blue;
+                        box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+                    }
+
+                    &::placeholder {
+                        color: $text-secondary;
+                        opacity: 0.7;
+                    }
+                }
+
+                select {
+                    width: 100%;
+                    padding: 8px;
+                    background: rgba(0, 0, 0, 0.2);
+                    border: 1px solid $border-color;
+                    color: $text-primary;
+                    border-radius: 4px;
+                    outline: none;
+
+                    &:focus {
+                        border-color: $accent-blue;
+                    }
+
+                    option {
+                        background: $bg-panel;
+                        color: $text-primary;
+                    }
+                }
+
+                .uuid-input {
+                    width: 92%;
+                    padding: 8px;
+                    background: rgba(0, 0, 0, 0.2);
+                    border: 1px solid $border-color;
+                    color: $text-primary;
+                    border-radius: 4px;
+                    outline: none;
+                    font-family: inherit;
+                    font-size: 12px;
+
+                    &:focus {
+                        border-color: $accent-blue;
+                    }
+
+                    &::placeholder {
+                        color: rgba($text-secondary, 0.7);
+                    }
+                }
+
+                .input-with-controls {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    input {
+                        flex: 1;
+                        padding: 6px;
+                        background: rgba(0, 0, 0, 0.2);
+                        border: 1px solid $border-color;
+                        color: $text-primary;
+                        border-radius: 4px;
+                        text-align: center;
+                        outline: none;
+
+                        &:focus {
+                            border-color: $accent-blue;
+                        }
+                    }
+
+                    button {
+                        width: 28px;
+                        height: 28px;
+                        border: 1px solid $border-color;
+                        background: transparent;
+                        color: $text-secondary;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+
+                        &:hover {
+                            background-color: rgba(255, 255, 255, 0.1);
+                            color: $text-primary;
+                        }
+                    }
+                }
+
+                .alignment-buttons {
+                    display: flex;
+                    gap: 0;
+
+                    button {
+                        flex: 1;
+                        padding: 8px;
+                        border: 1px solid $border-color;
+                        background: transparent;
+                        color: $text-secondary;
+                        cursor: pointer;
+                        transition: all 0.2s;
+
+                        &:first-child {
+                            border-radius: 4px 0 0 4px;
+                        }
+
+                        &:last-child {
+                            border-radius: 0 4px 4px 0;
+                            border-left: none;
+                        }
+
+                        &:not(:first-child):not(:last-child) {
+                            border-left: none;
+                        }
+
+                        &:hover:not(.active) {
+                            background-color: rgba(255, 255, 255, 0.1);
+                            color: $text-primary;
+                        }
+
+                        &.active {
+                            background-color: $accent-blue;
+                            color: $text-primary;
+                            border-color: $accent-blue;
+                        }
+                    }
+                }
+
+                .spacing-inputs {
+                    display: flex;
+                    gap: 12px;
+
+                    .spacing-item {
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+
+                        span {
+                            font-size: 12px;
+                            color: $text-secondary;
+                            min-width: 40px;
+                        }
+
+                        input {
+                            flex: 1;
+                            padding: 6px;
+                            background: rgba(0, 0, 0, 0.2);
+                            border: 1px solid $border-color;
+                            color: $text-primary;
+                            border-radius: 4px;
+                            text-align: center;
+                            outline: none;
+                            max-width: 56px;
+
+                            &:focus {
+                                border-color: $accent-blue;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
+
+.fa-stack .fa-font {
+    color: #333; /* base font icon */
+}
+.fa-stack .fa-arrow-up {
+    color: #fff; /* upload arrow */
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0; /* Optional: removes any default margin */
+}

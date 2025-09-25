@@ -1,0 +1,260 @@
+<div
+    class="floating-btn enhanced-close-btn"
+    *ngIf="isShowDesignerPanel"
+    [style.left]="this.designerWrapperWidth + this.toolbarWrapperWidth - 12 + 'px'"
+    (click)="handleSetShowDesigner(false)"
+    title="Hide Properties Panel"
+>
+    <fa-icon [icon]="'caret-left'"></fa-icon>
+</div>
+<div class="main-action-bar">
+    <div class="action-group">
+        <button title="Send Backward" (click)="moveObjectBackward()">
+            <fa-icon [icon]="'arrow-down'"></fa-icon>
+        </button>
+        <button title="Bring Forward" (click)="moveObjectForward()">
+            <fa-icon [icon]="'arrow-up'"></fa-icon>
+        </button>
+        <button title="Send to Back" (click)="moveObjectToBack()">
+            <fa-icon [icon]="'arrows-down-to-line'"></fa-icon>
+        </button>
+        <button title="Bring to Front" (click)="moveObjectToFront()">
+            <fa-icon [icon]="'arrows-up-to-line'"></fa-icon>
+        </button>
+    </div>
+
+    <div class="action-group">
+        <button title="Delete" (click)="deleteSelected()">
+            <fa-icon [icon]="'trash'"></fa-icon>
+        </button>
+        <button title="Copy" (click)="copySelected()">
+            <fa-icon [icon]="'copy'"></fa-icon>
+        </button>
+        <button title="Paste" (click)="pasteObject()">
+            <fa-icon [icon]="'paste'"></fa-icon>
+        </button>
+        <button title="Duplicate" (click)="duplicateSelected()">
+            <fa-icon [icon]="'clone'"></fa-icon>
+        </button>
+    </div>
+
+    <div class="action-group">
+        <button title="Undo" (click)="undo()">
+            <fa-icon [icon]="'undo'"></fa-icon>
+        </button>
+        <button title="Redo" (click)="redo()">
+            <fa-icon [icon]="'redo'"></fa-icon>
+        </button>
+    </div>
+
+    <div class="action-group">
+        <button title="Preview in Browser" (click)="designerService.previewHtml(workspace, canvas)">
+            <fa-icon [icon]="'eye'"></fa-icon>
+        </button>
+        <button title="Export in JSON" (click)="designerService.exportToJson(workspace, canvas)">
+            <fa-icon [icon]="'file-export'"></fa-icon>
+        </button>
+        <button title="Save Design" (click)="designerService.saveDesignerToLocalStorage(workspace, canvas)">
+            <fa-icon [icon]="'save'"></fa-icon>
+        </button>
+        <button title="Save Design" (click)="designerService.clearDesignerToLocalStorage(); initCanvas()">
+            <fa-icon [icon]="'eraser'"></fa-icon>
+        </button>
+    </div>
+</div>
+
+<ng-container>
+    <div class="designer-container" [style.grid-auto-columns]="'auto auto 1fr'">
+        <div #toolbarWrapper class="toolbar-wrapper">
+            <div class="toolbar-section">
+                <div
+                    class="toobar-item"
+                    [class.active]="activePanel === 'medias'"
+                    (click)="handlePanelChange('medias')"
+                >
+                    <button>
+                        <fa-icon [icon]="'photo-film'"> </fa-icon>
+                    </button>
+                    <span> Medias</span>
+                </div>
+                <div
+                    class="toobar-item"
+                    [class.active]="activePanel === 'shapes'"
+                    (click)="handlePanelChange('shapes')"
+                >
+                    <button>
+                        <fa-icon [icon]="'shapes'"> </fa-icon>
+                    </button>
+                    <span> Shapes </span>
+                </div>
+                <div class="toobar-item" [class.active]="activePanel === 'texts'" (click)="handlePanelChange('texts')">
+                    <button>
+                        <fa-icon [icon]="'text-width'"> </fa-icon>
+                    </button>
+                    <span> Texts </span>
+                </div>
+                <div
+                    class="toobar-item"
+                    [class.active]="activePanel === 'datasets'"
+                    (click)="handlePanelChange('datasets')"
+                >
+                    <button>
+                        <fa-icon [icon]="'database'"> </fa-icon>
+                    </button>
+                    <span> Dataset </span>
+                </div>
+                <div
+                    class="toobar-item"
+                    [class.active]="activePanel === 'placeholders'"
+                    (click)="handlePanelChange('placeholders')"
+                >
+                    <button>{{'{{ }}'}}</button>
+                    <span>
+                        Place <br />
+                        holders
+                    </span>
+                </div>
+                <div
+                    class="toobar-item"
+                    [class.active]="activePanel === 'layers'"
+                    (click)="handlePanelChange('layers'); updateLayersList()"
+                >
+                    <button>
+                        <fa-icon [icon]="'layer-group'"> </fa-icon>
+                    </button>
+                    <span> Layers </span>
+                </div>
+            </div>
+        </div>
+
+        <div #designerWrapper class="designer-wrapper" [class.expanded]="isShowDesignerPanel">
+            <ng-container>
+                <div class="panel" *ngIf="activePanel === 'medias'">
+                    <div class="panel-header">
+                        <button [class.active]="activeMediaTab === 'images'" (click)="activeMediaTab = 'images'">
+                            Images
+                        </button>
+                        <button [class.active]="activeMediaTab === 'videos'" (click)="activeMediaTab = 'videos'">
+                            Videos
+                        </button>
+                    </div>
+                    <div class="panel-content-media" *ngIf="activeMediaTab === 'images'">
+                        <div
+                            class="media-image"
+                            *ngFor="let image of images"
+                            (click)="addMedia({ type: 'media', url: image })"
+                        >
+                            <img [src]="image" />
+                        </div>
+                    </div>
+                    <div class="panel-content-media" *ngIf="activeMediaTab === 'videos'">
+                        <div
+                            class="media-image"
+                            *ngFor="let video of videos"
+                            (click)="addMedia({ type: 'video', url: video })"
+                        >
+                            <video [src]="video" muted autoplay loop></video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" *ngIf="activePanel === 'shapes'">
+                    <div class="panel-header text">Shapes</div>
+                    <div class="panel-content-shapes">
+                        <div (click)="addShape('square')" class="shape-square"></div>
+                        <div (click)="addShape('rectangle')" class="shape-rect"></div>
+                        <div (click)="addShape('rectangle-radius')" class="shape-rect-radius"></div>
+                        <div (click)="addShape('circle')" class="shape-circle"></div>
+                    </div>
+                </div>
+
+                <div class="panel" *ngIf="activePanel === 'texts'">
+                    <div class="panel-header text">Texts</div>
+                    <div class="panel-content-text">
+                        <button
+                            (click)="addText({ content: 'Add a heading', fontSize: 24, isHeading: true })"
+                            class="nc-btn"
+                            style="font-size: 40px; font-weight: bolder"
+                        >
+                            Add a heading
+                        </button>
+                        <button
+                            (click)="addText({ content: 'Add a subheading', fontSize: 18, isHeading: true })"
+                            class="nc-btn"
+                            style="font-size: 18px; font-weight: bolder"
+                        >
+                            Add a subheading
+                        </button>
+                        <button
+                            (click)="addText({ content: 'Add a paragraph', fontSize: 16, isHeading: false })"
+                            class="nc-btn"
+                            style="font-size: 16px"
+                        >
+                            Add paragraph
+                        </button>
+                        <button
+                            (click)="addText({ content: ' Add a very small text', fontSize: 12, isHeading: false })"
+                            class="nc-btn"
+                            style="font-size: 12px"
+                        >
+                            Add a very small text
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel" *ngIf="activePanel === 'datasets'">
+                    <div class="panel-header text">Datasets</div>
+                    <div class="dataset-search">
+                        <input
+                            type="text"
+                            [(ngModel)]="datasetSearchQuery"
+                            (input)="filterDatasets()"
+                            placeholder="Search datasets..."
+                        />
+                        <fa-icon [icon]="'search'"></fa-icon>
+                    </div>
+                    <div class="dataset-tree">
+                        <div class="dataset-group" *ngFor="let group of filteredDataSetGroups">
+                            <div class="dataset-group-header" (click)="toggleDatasetGroup(group)">
+                                <fa-icon [icon]="group.expanded ? 'caret-down' : 'caret-right'"></fa-icon>
+                                <span>{{ group.name }}</span>
+                            </div>
+                            <div class="dataset-items" *ngIf="group.expanded">
+                                <div
+                                    class="dataset-item"
+                                    *ngFor="let dataset of group.datasets"
+                                    (click)="addDatasetText(dataset)"
+                                >
+                                    <span [title]="dataset.value"> - {{ dataset?.value }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" *ngIf="activePanel === 'placeholders'">
+                    <div class="panel-header text">Placeholders</div>
+                    <div class="panel-content-text">
+                        <div class="placeholder-image" (click)="addPlaceholder('image')">
+                            <img [src]="'assets/images/image-placeholder.png'" alt="Main Image" />
+                        </div>
+                        <button
+                            (click)="addPlaceholder('headline')"
+                            class="nc-btn"
+                            style="font-size: 20px; font-weight: bold"
+                        >
+                            {{'{{News headline}}'}}
+                        </button>
+                        <button
+                            (click)="addPlaceholder('subtitle')"
+                            class="nc-btn"
+                            style="font-size: 16px; font-weight: normal"
+                        >
+                            {{'{{News subtitle}}'}}
+                        </button>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div></ng-container
+>

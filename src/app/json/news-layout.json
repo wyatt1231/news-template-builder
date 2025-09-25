@@ -1,0 +1,146 @@
+[
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "image",
+        "x": 1.78158288735722,
+        "y": 2.62525580532218,
+        "width": 384,
+        "height": 210.763480341268,
+        "src": "https://cdn.filestackcontent.com/1ThUyr1IRCe38OkpBPgA",
+        "alt": "W5LY",
+        "css": {
+            "filter": "drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5))"
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 1
+    },
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "text",
+        "x": 34.197430124728,
+        "y": 35.9801385370106,
+        "content": "This is a heading. ",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "fontFamily": "Arial",
+        "color": "#a320df",
+        "css": {
+            "background": "",
+            "textShadow": "",
+            "padding": "20px 70px 20px 40px",
+            "borderRadius": "60px"
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 2
+    },
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "text",
+        "x": 320.385401953085,
+        "y": 370.613385452583,
+        "content": " Add a very small text 2",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "fontFamily": "Arial",
+        "color": "#000000",
+        "css": {
+            "background": "",
+            "textShadow": "",
+            "padding": "20px 70px 20px 40px",
+            "borderRadius": "60px"
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 3
+    },
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "text",
+        "x": 304.184723119325,
+        "y": 438.548665018889,
+        "content": "Couple in P5B investment scam falls in Occidental Mindoro",
+        "fontSize": 16,
+        "fontWeight": "normal",
+        "fontFamily": "Arial",
+        "color": "#000000",
+        "css": {
+            "background": "",
+            "textShadow": "",
+            "padding": "20px 70px 20px 40px",
+            "borderRadius": "60px"
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 4
+    },
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "shape",
+        "x": 843.587177679129,
+        "y": 2.84344581071912,
+        "width": 216.187292197187,
+        "height": 216.187292197187,
+        "shapeType": "rectangle",
+        "css": {
+            "background": "#919191",
+            "clipPath": ""
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 5
+    },
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "shape",
+        "x": 1061.17972190854,
+        "y": 3.26174642481107,
+        "width": 304.581811128847,
+        "height": 304.581811128847,
+        "shapeType": "circle",
+        "css": {
+            "background": "#919191"
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 6
+    },
+    {
+        "id": "unnamed-object",
+        "tempId": "",
+        "type": "shape",
+        "x": 845.839635967017,
+        "y": 419.060162297995,
+        "width": 518.51428389535,
+        "height": 346.820812406823,
+        "shapeType": "rectangle",
+        "css": {
+            "background": "#919191",
+            "clipPath": ""
+        },
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 7
+    },
+    {
+        "id": "main-image",
+        "type": "image",
+        "x": 0,
+        "y": 0,
+        "width": "auto",
+        "height": 1080,
+        "src": "{{imageUrl}}",
+        "alt": "News article image",
+        "opacity": 1,
+        "rotation": 0,
+        "zIndex": 5,
+        "isMainImage": true
+    }
+]
